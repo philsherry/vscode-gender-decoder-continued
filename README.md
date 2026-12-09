@@ -33,6 +33,12 @@ In Markdown files, code, `<q>` quotes, HTML and link addresses are ignored.
 
 The word lists come from research on job advertisements. A higher count describes the wording, not the author, and a single highlighted word is not a mistake to fix.
 
+## Another continued extension
+
+<img src="https://raw.githubusercontent.com/philsherry/vscode-alex-continued/main/media/icon.png" width="48" height="48" alt="">
+
+[Alex Linter (Continued)](https://github.com/philsherry/vscode-alex-continued) flags insensitive or inconsiderate phrasing. Gender Decoder tells you which way a whole piece leans, while alex points at particular words and phrases. You can run both.
+
 ## Acknowledgements
 
 - Chris Alexander wrote the original extension.
