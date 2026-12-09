@@ -1,14 +1,14 @@
 {
-    "name": "genderdecoder",
-    "displayName": "Gender Decoder",
-    "description": "Parse your documents and flag male or female oriented terms",
-    "version": "0.0.4",
-    "publisher": "chrisalexander",
+    "name": "gender-decoder-continued",
+    "displayName": "Gender Decoder (Continued)",
+    "description": "Highlight masculine-coded and feminine-coded words in your writing",
+    "version": "0.1.0",
+    "publisher": "philsherry",
     "engines": {
-        "vscode": "^1.10.0"
+        "vscode": "^1.74.0"
     },
     "categories": [
-        "Other"
+        "Linters"
     ],
     "keywords": [
         "gender",
@@ -20,42 +20,58 @@
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/chrisalexander/GenderDecoder.git"
+        "url": "https://github.com/philsherry/vscode-gender-decoder-continued.git"
     },
-    "homepage": "https://github.com/chrisalexander/GenderDecoder",
-    "bugs":{
-        "url": "https://github.com/chrisalexander/GenderDecoder/issues"
+    "homepage": "https://github.com/philsherry/vscode-gender-decoder-continued#readme",
+    "bugs": {
+        "url": "https://github.com/philsherry/vscode-gender-decoder-continued/issues"
     },
     "galleryBanner": {
-        "color": "#fa72ff",
+        "color": "#15101e",
         "theme": "dark"
     },
-    "icon": "icon.png",
+    "icon": "media/icon.png",
     "main": "./extension",
-    "activationEvents": [
-        "onCommand:extension.genderDecode"
-    ],
     "contributes": {
         "commands": [
-        {
-            "command": "extension.genderDecode",
-            "title": "Gender Decode"
-        },
-        {
-            "command": "extension.clearGenderDecode",
-            "title": "Clear Gender Decode"
-        }]
+            {
+                "command": "genderDecoder.decode",
+                "title": "Gender Decode"
+            },
+            {
+                "command": "genderDecoder.clear",
+                "title": "Clear Gender Decode"
+            }
+        ],
+        "colors": [
+            {
+                "id": "genderDecoder.femaleBorder",
+                "description": "Outline around feminine-coded words.",
+                "defaults": {
+                    "dark": "#e3a6cf",
+                    "light": "#8a3f73",
+                    "highContrast": "#e3a6cf",
+                    "highContrastLight": "#8a3f73"
+                }
+            },
+            {
+                "id": "genderDecoder.maleBorder",
+                "description": "Outline around masculine-coded words.",
+                "defaults": {
+                    "dark": "#9db8ee",
+                    "light": "#2f559c",
+                    "highContrast": "#9db8ee",
+                    "highContrastLight": "#2f559c"
+                }
+            }
+        ]
     },
     "scripts": {
-        "postinstall": "node ./node_modules/vscode/bin/install",
-        "test": "node ./node_modules/vscode/bin/test"
+        "test": "node --test",
+        "release:check": "node scripts/release/check.cjs",
+        "release:notes": "node scripts/release/notes-from-changelog.cjs"
     },
-    "devDependencies": {
-        "typescript": "^2.0.3",
-        "vscode": "^1.0.0",
-        "mocha": "^2.3.3",
-        "eslint": "^3.6.0",
-        "@types/node": "^6.0.40",
-        "@types/mocha": "^2.2.32"
-    }
+    "contributors": [
+        "Chris Alexander"
+    ]
 }

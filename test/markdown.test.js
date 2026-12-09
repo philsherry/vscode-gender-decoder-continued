@@ -1,0 +1,44 @@
+const test = require("node:test");
+const assert = require("node:assert");
+const { maskMarkdown } = require("../markdown");
+
+const masked = (text) => {
+    const result = maskMarkdown(text);
+    assert.strictEqual(result.length, text.length, "offsets must not move");
+    return result.split(/\s+/).filter(Boolean).join(" ");
+};
+
+test("masks fenced code", () => {
+    assert.strictEqual(masked("a\n```js\nlead\n```\nb"), "a b");
+    assert.strictEqual(masked("a\n  ~~~~\n~~~\nlead\n~~~~\nb"), "a b");
+});
+
+test("masks an unclosed fence to the end", () => {
+    assert.strictEqual(masked("a\n```\nlead\n\nsupport"), "a");
+});
+
+test("masks inline code", () => {
+    assert.strictEqual(masked("a `lead` b ``x ` lead`` c"), "a b c");
+});
+
+test("leaves a lone backtick alone", () => {
+    assert.strictEqual(masked("a ` lead\n\nsupport ` b"), "a ` lead support ` b");
+});
+
+test("masks <q> quotes", () => {
+    assert.strictEqual(masked('a <q lang="en">lead\nthe team</q> b'), "a b");
+});
+
+test("keeps ordinary prose", () => {
+    assert.strictEqual(masked("We lead \"and\" support."), "We lead \"and\" support.");
+});
+
+test("masks link and image targets but keeps their text", () => {
+    assert.strictEqual(masked("[trust](https://x.com/lead) ![a](/lead.png)"), "[trust] ![a]");
+    assert.strictEqual(masked("a <https://lead.com>\n[r]: /support\nb"), "a b");
+});
+
+test("masks comments, tags, scripts and styles", () => {
+    assert.strictEqual(masked('a <!-- lead\nlead --> <a href="/champion">b</a>'), "a b");
+    assert.strictEqual(masked("<script>\nlead\n</script> <style>.lead{}</style> c"), "c");
+});
