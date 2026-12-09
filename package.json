@@ -45,6 +45,11 @@
         ]
     },
     "scripts": {
-        "test": "node --test"
-    }
+        "test": "node --test",
+        "release:check": "node scripts/release/check.cjs",
+        "release:notes": "node scripts/release/notes-from-changelog.cjs"
+    },
+    "contributors": [
+        "Chris Alexander"
+    ]
 }

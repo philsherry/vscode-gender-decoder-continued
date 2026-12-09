@@ -1,0 +1,143 @@
+---
+name: Release
+
+# Tag the version in package.json with a signed tag, build the
+# package, and create the GitHub release from the changelog. A second job then
+# publishes that same package to the Visual Studio Marketplace and Open VSX. It
+# waits for approval, because the `publish` environment requires a reviewer.
+# Run by hand until the signing key, OVSX_PAT secret, `publish` environment and
+# Marketplace trusted publishing policy exist. Then add a push trigger.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Tag and release
+    runs-on: ubuntu-latest
+    outputs:
+      created: ${{ steps.tag_check.outputs.exists == 'false' }}
+      version: ${{ steps.version.outputs.version }}
+    env:
+      # The fingerprint of the public half of RELEASE_SIGNING_SSH_PRIVATE_KEY.
+      # The job stops if the secret holds any other key.
+      RELEASE_SIGNING_FINGERPRINT: SHA256:PKj+anJUwbMQi1C3d+skgerNeJ8onB19Etl81z59vMM
+      RELEASE_TAGGER_NAME: Phil Sherry
+      RELEASE_TAGGER_EMAIL: 272769+philsherry@users.noreply.github.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Read the version
+        id: version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if the tag already exists
+        id: tag_check
+        run: |
+          git fetch --tags --force
+          if git rev-parse "${{ steps.version.outputs.tag }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check the release metadata
+        if: steps.tag_check.outputs.exists == 'false'
+        run: node scripts/release/check.cjs
+
+      - name: Build the package
+        if: steps.tag_check.outputs.exists == 'false'
+        run: |
+          npx --yes @vscode/vsce@4.1.1 package --out "gender-decoder-continued-${{ steps.version.outputs.version }}.vsix"
+
+      - name: Create and push the signed tag
+        if: steps.tag_check.outputs.exists == 'false'
+        env:
+          RELEASE_SIGNING_SSH_PRIVATE_KEY: ${{ secrets.RELEASE_SIGNING_SSH_PRIVATE_KEY }}
+        run: |
+          if [ -z "$RELEASE_SIGNING_SSH_PRIVATE_KEY" ]; then
+            echo "Missing RELEASE_SIGNING_SSH_PRIVATE_KEY secret" >&2
+            exit 1
+          fi
+
+          signing_key_path="$RUNNER_TEMP/release_signing_key"
+          public_key_path="$signing_key_path.pub"
+          trap 'rm -f "$signing_key_path" "$public_key_path"' EXIT
+          printf '%s\n' "$RELEASE_SIGNING_SSH_PRIVATE_KEY" > "$signing_key_path"
+          chmod 600 "$signing_key_path"
+          ssh-keygen -y -f "$signing_key_path" > "$public_key_path"
+          derived_fingerprint="$(ssh-keygen -lf "$public_key_path" | awk '{print $2}')"
+
+          if [ "$derived_fingerprint" != "$RELEASE_SIGNING_FINGERPRINT" ]; then
+            echo "The signing key does not match the expected fingerprint" >&2
+            exit 1
+          fi
+
+          git config user.name "$RELEASE_TAGGER_NAME"
+          git config user.email "$RELEASE_TAGGER_EMAIL"
+          git config gpg.format ssh
+          git config user.signingkey "$signing_key_path"
+
+          git tag -s "${{ steps.version.outputs.tag }}" -m "Release ${{ steps.version.outputs.tag }}"
+          git push origin "${{ steps.version.outputs.tag }}"
+
+      - name: Build the release notes from the changelog
+        if: steps.tag_check.outputs.exists == 'false'
+        run: node scripts/release/notes-from-changelog.cjs "${{ steps.version.outputs.version }}" > release-notes.md
+
+      - name: Create the GitHub release
+        if: steps.tag_check.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" \
+            "gender-decoder-continued-${{ steps.version.outputs.version }}.vsix" \
+            --title "${{ steps.version.outputs.tag }}" \
+            --notes-file release-notes.md \
+            --verify-tag
+
+  publish:
+    name: Publish to the registries
+    needs: release
+    # Only for a version that was just tagged, never for one that already existed
+    if: needs.release.outputs.created == 'true'
+    runs-on: ubuntu-latest
+    # Holds the job until a reviewer approves it, and is named in the
+    # Marketplace trusted publishing policy
+    environment: publish
+    permissions:
+      contents: read
+      # Lets vsce prove to the Marketplace which repository and workflow this is
+      id-token: write
+    env:
+      VERSION: ${{ needs.release.outputs.version }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download the package from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern '*.vsix'
+
+      # --skip-duplicate makes re-running a failed job safe: a registry that
+      # already has this version is left alone.
+      - name: Publish to the Visual Studio Marketplace
+        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --packagePath "gender-decoder-continued-$VERSION.vsix" --skip-duplicate
+
+      - name: Publish to Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: npx --yes ovsx@1.4.0 publish "gender-decoder-continued-$VERSION.vsix" --skip-duplicate
