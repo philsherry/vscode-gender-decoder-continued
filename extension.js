@@ -1,6 +1,7 @@
 var vscode = require("vscode");
 var findCodedWords = require("./matcher").findCodedWords;
 var config = require("./config.json");
+var maskMarkdown = require("./markdown").maskMarkdown;
 
 var femaleColour = null;
 var maleColour = null;
@@ -29,7 +30,13 @@ var genderDecode = function()
         return;
     }
 
-    var matches = findCodedWords(editor.document.getText());
+    var text = editor.document.getText();
+    if (editor.document.languageId === "markdown")
+    {
+        text = maskMarkdown(text);
+    }
+
+    var matches = findCodedWords(text);
     var female = applyAndCountColours(editor, femaleColour,
         matches.filter(function(match) { return match.coding === "female"; }));
     var male = applyAndCountColours(editor, maleColour,
