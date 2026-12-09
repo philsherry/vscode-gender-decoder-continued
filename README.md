@@ -1,5 +1,7 @@
 # Gender Decoder (Continued)
 
+![Gender Decoder (Continued): which way does your writing lean? A VS Code extension for job adverts, and any text. The words support and together have dashed outlines, for feminine-coded; confident and competitive have dotted outlines, for masculine-coded.](media/social-preview.png)
+
 Highlights masculine-coded and feminine-coded words in your writing, and says which way the text leans. It was designed for job advertisements, and works on any text.
 
 > **This continues other people's work.** It picks up [GenderDecoder](https://github.com/chrisalexander/GenderDecoder) by Chris Alexander, which hasn't changed since March 2017. See [Acknowledgements](#acknowledgements).
