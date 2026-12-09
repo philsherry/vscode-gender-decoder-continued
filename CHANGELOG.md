@@ -1,7 +1,22 @@
-# Change Log
-All notable changes to the "GenderDecoder" extension will be documented in this file.
+# Changelog
 
-Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
+All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
-- Initial release
+
+### Changed
+
+- Continued as "Gender Decoder (Continued)" with a new icon.
+- Command IDs are now `genderDecoder.decode` and `genderDecoder.clear`, so the original extension can be installed alongside.
+- Needs VS Code 1.74 or later.
+
+### Fixed
+
+- "impulsive" is now flagged.
+- "sharp" and "SharePoint" are no longer flagged.
+- "Clear Gender Decode" works before the first decode.
+- Code and `<q>` quotes in Markdown are no longer counted.
+
+## 0.0.4
+
+The last release by Chris Alexander.

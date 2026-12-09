@@ -1,100 +1,58 @@
-var vscode = require("vscode");
-var findCodedWords = require("./matcher").findCodedWords;
-var config = require("./config.json");
-var maskMarkdown = require("./markdown").maskMarkdown;
+const vscode = require("vscode");
+const config = require("./config.json");
+const { maskMarkdown } = require("./markdown");
+const { findCodedWords } = require("./matcher");
 
-var femaleColour = null;
-var maleColour = null;
+const codings = ["female", "male"];
 
-var applyAndCountColours = function(editor, colour, matches)
-{
-    var decorations = matches.map(function(match)
-    {
-        return {
-            range: new vscode.Range(
-                editor.document.positionAt(match.start),
-                editor.document.positionAt(match.end))
-        };
+function activate(context) {
+    const highlights = {};
+    codings.forEach((coding) => {
+        highlights[coding] = vscode.window.createTextEditorDecorationType({
+            backgroundColor: config.colours[coding]
+        });
+        context.subscriptions.push(highlights[coding]);
     });
 
-    editor.setDecorations(colour, decorations);
+    const decode = () => {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor) {
+            return;
+        }
 
-    return decorations.length;
-}
+        const { document } = editor;
+        const text = document.languageId === "markdown"
+            ? maskMarkdown(document.getText())
+            : document.getText();
+        const matches = findCodedWords(text);
 
-var genderDecode = function()
-{
-    var editor = vscode.window.activeTextEditor;
-    if (!editor)
-    {
-        return;
-    }
+        const [female, male] = codings.map((coding) => {
+            const ranges = matches
+                .filter((match) => match.coding === coding)
+                .map(({ start, end }) => new vscode.Range(
+                    document.positionAt(start), document.positionAt(end)));
+            editor.setDecorations(highlights[coding], ranges);
+            return ranges.length;
+        });
 
-    var text = editor.document.getText();
-    if (editor.document.languageId === "markdown")
-    {
-        text = maskMarkdown(text);
-    }
+        const verdict = female === male ? "Gender neutral"
+            : female > male ? "Feminine-coded" : "Masculine-coded";
 
-    var matches = findCodedWords(text);
-    var female = applyAndCountColours(editor, femaleColour,
-        matches.filter(function(match) { return match.coding === "female"; }));
-    var male = applyAndCountColours(editor, maleColour,
-        matches.filter(function(match) { return match.coding === "male"; }));
+        vscode.window.showInformationMessage(
+            `${verdict}: ${female} feminine-coded words, ${male} masculine-coded words`);
+    };
 
-    var message = "";
-
-    if (female == male)
-    {
-        message += "Gender neutral";
-    } else if (female > male)
-    {
-        message += "Feminine-coded";
-    } else
-    {
-        message += "Masculine-coded";
-    }
-
-    message += ": " + female + " feminine-coded words, " + male + " masculine-coded words";
-
-    vscode.window.showInformationMessage(message);
-}
-
-var clearGenderDecode = function()
-{
-    var editor = vscode.window.activeTextEditor;
-    if (!editor)
-    {
-        return;
-    }
-
-    editor.setDecorations(femaleColour, []);
-    editor.setDecorations(maleColour, []);
-}
-
-var createColour = function(colour)
-{
-    return vscode.window.createTextEditorDecorationType({
-        backgroundColor: colour
-    });
-}
-
-function activate(context)
-{
-    femaleColour = createColour(config.colours.female);
-    maleColour = createColour(config.colours.male);
+    const clear = () => {
+        const editor = vscode.window.activeTextEditor;
+        if (editor) {
+            codings.forEach((coding) => editor.setDecorations(highlights[coding], []));
+        }
+    };
 
     context.subscriptions.push(
-        vscode.commands.registerCommand('extension.genderDecode', genderDecode)
-    );
-
-    context.subscriptions.push(
-        vscode.commands.registerCommand('extension.clearGenderDecode', clearGenderDecode)
+        vscode.commands.registerCommand("genderDecoder.decode", decode),
+        vscode.commands.registerCommand("genderDecoder.clear", clear)
     );
 }
-exports.activate = activate;
 
-function deactivate() {
-    clearGenderDecode();
-}
-exports.deactivate = deactivate;
+module.exports = { activate };
