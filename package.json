@@ -42,6 +42,28 @@
                 "command": "genderDecoder.clear",
                 "title": "Clear Gender Decode"
             }
+        ],
+        "colors": [
+            {
+                "id": "genderDecoder.femaleBorder",
+                "description": "Outline around feminine-coded words.",
+                "defaults": {
+                    "dark": "#e3a6cf",
+                    "light": "#8a3f73",
+                    "highContrast": "#e3a6cf",
+                    "highContrastLight": "#8a3f73"
+                }
+            },
+            {
+                "id": "genderDecoder.maleBorder",
+                "description": "Outline around masculine-coded words.",
+                "defaults": {
+                    "dark": "#9db8ee",
+                    "light": "#2f559c",
+                    "highContrast": "#9db8ee",
+                    "highContrastLight": "#2f559c"
+                }
+            }
         ]
     },
     "scripts": {

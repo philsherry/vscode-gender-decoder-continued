@@ -7,13 +7,18 @@ This page covers two things: how accessible the extension is, and how it treats 
 - The result is a standard VS Code notification with the verdict and both counts as text.
 - Nothing flashes or moves, and both commands run from the keyboard.
 
+**How highlights work:**
+
+- Words are outlined, not filled, so text keeps the colours and contrast of your theme.
+- Feminine-coded words have a dashed outline and masculine-coded words a dotted one, so the two do not rely on colour. Both are the same width, so neither looks more important.
+- The default outline colours have at least 4.5:1 contrast against the default dark, light and high contrast backgrounds. You can change them with `genderDecoder.femaleBorder` and `genderDecoder.maleBorder` in `workbench.colorCustomizations`.
+
+- Each coded word is listed in the Problems panel and hover text, saying which way it is coded, and `F8` steps through them. They are marked as information, not warnings, and VS Code draws its information underline beneath them.
+
 **Known barriers:**
 
-- Highlights tell feminine-coded and masculine-coded words apart by colour alone. There is no text label, hover message or Problems entry.
-- In dark themes, highlighted text is hard to read. With text colour `#d4d4d4`, contrast is 1.6:1 on the pink highlight and 2.1:1 on the blue, below the 4.5:1 that [WCAG 2.2 level AA](https://www.w3.org/TR/WCAG22/#contrast-minimum) asks for. With black text in a light theme it is 8.9:1 and 6.8:1.
-- The highlight colours do not change with your theme, and there is no setting for them.
-
-These figures are calculated from the colour values, not measured on screen.
+- Outlines are quieter than filled highlights and can be easier to miss.
+- Other themes may reduce the outline contrast.
 
 **Not yet verified:** the extension has not been tested with a screen reader.
 

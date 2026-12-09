@@ -4,16 +4,20 @@ Highlights masculine-coded and feminine-coded words in your writing, and says wh
 
 > **This continues other people's work.** It picks up [GenderDecoder](https://github.com/chrisalexander/GenderDecoder) by Chris Alexander, which hasn't changed since March 2017. See [Acknowledgements](#acknowledgements).
 
-![A document with feminine-coded and masculine-coded words highlighted in two colours](media/screenshot.png)
+![A short job advertisement in VS Code. Words such as support and together have dashed outlines, words such as confident and competitive have dotted outlines, and a message gives the verdict and both counts.](media/screenshot.png)
 
 ## Use
 
 Open a file, then run one of these from the Command Palette:
 
-- **Gender Decode** highlights the coded words (pink for feminine-coded, blue for masculine-coded) and shows the count of each.
-- **Clear Gender Decode** removes the highlights.
+- **Gender Decode** highlights the coded words (a dashed outline for feminine-coded, a dotted outline for masculine-coded) and shows the count of each.
+- **Clear Gender Decode** removes the outlines and the Problems entries.
+
+Each word is also listed in the Problems panel and in its hover text, saying which way it is coded. Press `F8` to step through them from the keyboard.
 
 The text is called feminine-coded or masculine-coded according to which count is higher, and neutral when they are equal.
+
+To change the outline colours, set `genderDecoder.femaleBorder` and `genderDecoder.maleBorder` under `workbench.colorCustomizations`.
 
 In Markdown files, code, `<q>` quotes, HTML and link addresses are ignored.
 
