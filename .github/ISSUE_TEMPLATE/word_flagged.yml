@@ -1,0 +1,30 @@
+name: A word is highlighted, or not highlighted
+description: You disagree with what is highlighted in your writing
+labels: ["language"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The word lists come from [lovedaybrooke/gender-decoder](https://github.com/lovedaybrooke/gender-decoder). A highlight describes the wording, not the author, and is not a verdict.
+  - type: input
+    id: word
+    attributes:
+      label: The word or phrase
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is the problem?
+      options:
+        - "It is highlighted and should not be"
+        - "It should be highlighted and is not"
+        - "It is coded the wrong way"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: How are you using it?
+    validations:
+      required: true
