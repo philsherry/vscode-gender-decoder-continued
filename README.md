@@ -4,6 +4,14 @@ Highlights masculine-coded and feminine-coded words in your writing, and says wh
 
 > **This continues other people's work.** It picks up [GenderDecoder](https://github.com/chrisalexander/GenderDecoder) by Chris Alexander, which hasn't changed since March 2017. See [Acknowledgements](#acknowledgements).
 
+## What's new since the original
+
+- Feminine-coded and masculine-coded words have different outlines, so you do not need colour to tell them apart, and the colours suit dark, light and high contrast themes.
+- Every coded word is listed in the Problems panel and hover text, and you can step through them with `F8`.
+- Code, quotes, HTML and link addresses in Markdown are not counted.
+- "impulsive" is now found, and "sharp" and "SharePoint" are no longer flagged.
+- Highlights stay put when you switch tabs.
+
 ![A short job advertisement in VS Code. Words such as support and together have dashed outlines, words such as confident and competitive have dotted outlines, and a message gives the verdict and both counts.](media/screenshot.png)
 
 ## Use
