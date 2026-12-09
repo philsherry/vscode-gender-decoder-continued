@@ -12,7 +12,7 @@ What we are aiming for. The reasoning is in [RESEARCH.md](RESEARCH.md). Where a 
 ## Next
 
 - **Proposed:** an ignore list in settings, for words that are fine in your context.
-- **Proposed:** comments in Markdown that silence named words where they are written. Each needs a reason, and an opening comment needs a closing one, following `require-description` and `disable-enable-pair` in [eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments).
+- **Proposed:** comments in Markdown that silence named words, in the same shape as alex's: `<!--decoder disable challenge-->` and `<!--decoder enable challenge-->`. Each pair needs a reason in an ordinary comment just above it, and a pair missing its reason or closing comment silences nothing. The idea of requiring both comes from `require-description` and `disable-enable-pair` in [eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments).
 - **Proposed:** fewer false matches in phrases such as "kind of", "response time" and "child process". This would depart from how the original word list is matched.
 - **Proposed:** check again on save, so results keep up with your edits.
 
