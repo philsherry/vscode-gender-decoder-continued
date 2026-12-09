@@ -1,41 +1,24 @@
 var vscode = require("vscode");
-var prefixes = require("./prefixes.json");
+var findCodedWords = require("./matcher").findCodedWords;
 var config = require("./config.json");
 
 var femaleColour = null;
 var maleColour = null;
 
-var femaleRegex = null;
-var maleRegex = null;
-
-var getRangedMatches = function(editor, regex)
+var applyAndCountColours = function(editor, colour, matches)
 {
-    var matches = [];
-    var allText = editor.document.getText();
-
-    var match;
-    while ((match = regex.exec(allText)) !== null)
+    var decorations = matches.map(function(match)
     {
-        var start = editor.document.positionAt(match.index);
-        var end = editor.document.positionAt(match.index + match[0].length);
+        return {
+            range: new vscode.Range(
+                editor.document.positionAt(match.start),
+                editor.document.positionAt(match.end))
+        };
+    });
 
-        var decoration = {
-            range: new vscode.Range(start, end)
-        }
+    editor.setDecorations(colour, decorations);
 
-        matches.push(decoration);
-    }
-
-    return matches;
-}
-
-var applyAndCountColours = function(editor, colour, regex)
-{
-    var matches = getRangedMatches(editor, regex);
-
-    editor.setDecorations(colour, matches);
-
-    return matches.length;
+    return decorations.length;
 }
 
 var genderDecode = function()
@@ -46,8 +29,11 @@ var genderDecode = function()
         return;
     }
 
-    var female = applyAndCountColours(editor, femaleColour, femaleRegex);
-    var male = applyAndCountColours(editor, maleColour, maleRegex);
+    var matches = findCodedWords(editor.document.getText());
+    var female = applyAndCountColours(editor, femaleColour,
+        matches.filter(function(match) { return match.coding === "female"; }));
+    var male = applyAndCountColours(editor, maleColour,
+        matches.filter(function(match) { return match.coding === "male"; }));
 
     var message = "";
 
@@ -79,12 +65,6 @@ var clearGenderDecode = function()
     editor.setDecorations(maleColour, []);
 }
 
-var prefixArrayToRegex = function(prefixArray)
-{
-    // e.g. \b((?:commu.+?)|(?:collab.+?))\b
-    return new RegExp("\\b((?:" +  prefixArray.join(".*?)|(?:") + ".*?))\\b", "ig");
-}
-
 var createColour = function(colour)
 {
     return vscode.window.createTextEditorDecorationType({
@@ -96,9 +76,6 @@ function activate(context)
 {
     femaleColour = createColour(config.colours.female);
     maleColour = createColour(config.colours.male);
-
-    femaleRegex = prefixArrayToRegex(prefixes.female);
-    maleRegex = prefixArrayToRegex(prefixes.male);
 
     context.subscriptions.push(
         vscode.commands.registerCommand('extension.genderDecode', genderDecode)
