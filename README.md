@@ -1,21 +1,33 @@
-# GenderDecoder README
+# Gender Decoder (Continued)
 
-Gender Decoder highlights gender biased words in your document. It is designed to allow you to eliminate unconscious bias in your writing.
+Highlights masculine-coded and feminine-coded words in your writing, and says which way the text leans. It was designed for job advertisements, and works on any text.
 
-It is based on [Kat Matfield's Gender Decoder](http://gender-decoder.katmatfield.com/) for job ads.
+This continues [GenderDecoder](https://github.com/chrisalexander/GenderDecoder) by Chris Alexander, which has had no release since 2017.
 
-## Features
+![A document with feminine-coded and masculine-coded words highlighted in two colours](media/screenshot.png)
 
-Issue the "Gender Decoder" command to highlight male and female biased words in your document.
+## Use
 
-![Screenshot](screenshot.png)
+Open a file, then run one of these from the Command Palette:
 
-The "Clear Gender Decoder" command removes highlights.
+- **Gender Decode** highlights the coded words (pink for feminine-coded, blue for masculine-coded) and shows the count of each.
+- **Clear Gender Decode** removes the highlights.
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+The text is called feminine-coded or masculine-coded according to which count is higher, and neutral when they are equal.
 
-## Release Notes
+In Markdown files, code, `<q>` quotes, HTML and link addresses are ignored.
 
-### 0.0.1
+## What the result means
 
-Initial release.
+The word lists come from research on job advertisements. A higher count describes the wording, not the author, and a single highlighted word is not a mistake to fix.
+
+## Acknowledgements
+
+- Chris Alexander wrote the original extension.
+- Kat Matfield built the [Gender Decoder](https://gender-decoder.katmatfield.com/) web tool it is based on.
+- The word lists follow [lovedaybrooke/gender-decoder](https://github.com/lovedaybrooke/gender-decoder).
+- The research is Gaucher, D., Friesen, J., and Kay, A. C. (2011). Evidence that gendered wording in job advertisements exists and sustains gender inequality. _Journal of Personality and Social Psychology_, 101(1), 109–128.
+
+## Licence
+
+MIT. See `LICENSE`.

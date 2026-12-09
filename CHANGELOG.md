@@ -15,7 +15,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - "impulsive" is now flagged.
 - "sharp" and "SharePoint" are no longer flagged.
 - "Clear Gender Decode" works before the first decode.
-- Code and `<q>` quotes in Markdown are no longer counted.
+- Code, `<q>` quotes, HTML and link addresses in Markdown are no longer counted.
 
 ## 0.0.4
 
