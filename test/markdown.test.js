@@ -42,3 +42,28 @@ test("masks comments, tags, scripts and styles", () => {
     assert.strictEqual(masked('a <!-- lead\nlead --> <a href="/champion">b</a>'), "a b");
     assert.strictEqual(masked("<script>\nlead\n</script> <style>.lead{}</style> c"), "c");
 });
+
+test("masks front matter, keeping the title and lede", () => {
+    assert.strictEqual(masked("---\nlayout: lead\ntitle: Support us\nlede: \"We lead\"\ntags:\n  - community\n---\nb"),
+        "Support us \"We lead\" b");
+    assert.strictEqual(masked("---\r\nlayout: lead\r\ntitle: Support\r\n---\r\nb"), "Support b");
+});
+
+test("keeps text between rules that are not front matter", () => {
+    assert.strictEqual(masked("a\n\n---\nlead\n---\n"), "a --- lead ---");
+    assert.strictEqual(masked("---\nlead"), "--- lead");
+});
+
+test("masks indented code blocks", () => {
+    assert.strictEqual(masked("a\n\n    lead\n\n    support\nb"), "a b");
+    assert.strictEqual(masked("\tlead\n"), "");
+    assert.strictEqual(masked("## a\n    lead"), "## a");
+});
+
+test("keeps indented prose that is not code", () => {
+    assert.strictEqual(masked("a\n    lead"), "a lead");
+    assert.strictEqual(masked("- a\n\n    lead\n\n    support\n\nb"), "- a lead support b");
+    assert.strictEqual(masked("1. a\n\n    lead"), "1. a lead");
+    assert.strictEqual(masked("[^1]: a\n\n    lead"), "[^1]: a lead");
+    assert.strictEqual(masked("<span>x</span> lead"), "x lead");
+});
