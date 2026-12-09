@@ -23,6 +23,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - "sharp" and "SharePoint" are no longer flagged.
 - "Clear Gender Decode" works before the first decode.
 - Code, `<q>` quotes, HTML and link addresses in Markdown are no longer counted.
+- Front matter in Markdown is no longer counted, apart from its title and lede.
+- Footnote text is counted.
 
 ## 0.0.4
 
