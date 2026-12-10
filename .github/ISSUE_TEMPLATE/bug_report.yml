@@ -1,5 +1,5 @@
 name: Bug report
-description: Something crashed, stopped working or behaved wrongly
+description: Something crashed, stopped working, or behaved wrongly
 labels: ["bug"]
 body:
   - type: markdown

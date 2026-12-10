@@ -10,5 +10,6 @@
 !extension.js
 !markdown.js
 !matcher.js
+!suppressions.js
 !highlights.js
 !prefixes.json

@@ -4,17 +4,21 @@ What we are aiming for. The reasoning is in [RESEARCH.md](RESEARCH.md). Where a 
 
 ## First release
 
-- Test with VoiceOver and NVDA.
+- Test with NVDA.
 - Check the two outline styles with a colour-blindness simulator.
-- Say in the README what the result cannot tell you.
 - Publish 0.1.0 to the Visual Studio Marketplace and Open VSX.
+
+## Versions
+
+- Versions follow [semantic versioning](https://semver.org/).
+- Below 1.0.0, a breaking change or a new feature is a new minor version, and a fix is a patch. A breaking change is marked **Breaking** in `CHANGELOG.md`, with what to do about it.
+- 1.0.0 is a deliberate step, not an automatic one. We take it when the things people depend on (comment syntax, setting names, and command IDs) are settled, new features have had real use, and we are willing to keep them.
+- From 1.0.0, a breaking change is a new major version, a new feature is a minor version, and a fix is a patch.
 
 ## Next
 
 - **Proposed:** an ignore list in settings, for words that are fine in your context.
-- **Proposed:** comments in Markdown that silence named words, in the same shape as alex's: `<!--decoder disable challenge-->` and `<!--decoder enable challenge-->`. Each pair needs a reason in an ordinary comment just above it, and a pair missing its reason or closing comment silences nothing. The idea of requiring both comes from `require-description` and `disable-enable-pair` in [eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments).
-- **Proposed:** fewer false matches in phrases such as "kind of", "response time" and "child process". This would depart from how the original word list is matched.
-- **Proposed:** check again on save, so results keep up with your edits.
+- **Proposed:** fewer false matches in phrases such as "kind of", "response time", and "child process". This would depart from how the original word list is matched.
 
 ## Not planned
 

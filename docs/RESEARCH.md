@@ -8,7 +8,7 @@ Facts were checked on 9 December 2026.
 
 ## Where the word lists come from
 
-[Issue #1 on the original](https://github.com/chrisalexander/GenderDecoder/issues/1) asks this. They are the word lists of [lovedaybrooke/gender-decoder](https://github.com/lovedaybrooke/gender-decoder) (`app/wordlists.py`), which implements Gaucher, Friesen and Kay (2011).
+[Issue #1 on the original](https://github.com/chrisalexander/GenderDecoder/issues/1) asks this. They are the word lists of [lovedaybrooke/gender-decoder](https://github.com/lovedaybrooke/gender-decoder) (`app/wordlists.py`), which implements Gaucher, Friesen, and Kay (2011).
 
 The original differed from them in three ways, all now fixed: `implusive` for `impulsive`, one `shar` stem for `share` and `sharin`, and no `sharepoint` exception.
 

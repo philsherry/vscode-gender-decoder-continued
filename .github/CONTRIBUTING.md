@@ -31,7 +31,7 @@ Open the repository folder in VS Code and press `F5`. This opens a second window
 
 ## Language and tone
 
-This extension is about language, so wording in the docs, messages and tests matters. Describe people as they describe themselves, avoid assuming a reader's abilities, and see [ACCESSIBILITY.md](../ACCESSIBILITY.md).
+This extension is about language, so wording in the docs, messages, and tests matters. Describe people as they describe themselves, avoid assuming a reader's abilities, and see [ACCESSIBILITY.md](../ACCESSIBILITY.md).
 
 ## Credit
 
