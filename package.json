@@ -5,6 +5,7 @@
     "version": "0.1.0",
     "publisher": "philsherry",
     "engines": {
+        "node": ">=22",
         "vscode": "^1.74.0"
     },
     "categories": [
@@ -36,10 +37,12 @@
         "commands": [
             {
                 "command": "genderDecoder.decode",
+                "category": "Gender Decoder (Continued)",
                 "title": "Gender Decode"
             },
             {
                 "command": "genderDecoder.clear",
+                "category": "Gender Decoder (Continued)",
                 "title": "Clear Gender Decode"
             }
         ],

@@ -50,8 +50,11 @@ const skipped = [
     /<\/?[A-Za-z][^<>]*>/g
 ];
 
+// Code only, for telling whether a comment is shown rather than used.
+const maskCode = (text) => maskIndentedCode(text.replace(fenced, blank)).replace(skipped[0], blank);
+
 const maskMarkdown = (text) => skipped.reduce(
     (masked, pattern) => masked.replace(pattern, blank),
     maskFrontMatter(maskIndentedCode(text.replace(fenced, blank))));
 
-module.exports = { maskMarkdown };
+module.exports = { maskMarkdown, maskCode };
