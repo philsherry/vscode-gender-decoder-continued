@@ -2,11 +2,10 @@
 
 What we are aiming for. The reasoning is in [RESEARCH.md](RESEARCH.md). Where a choice has not been made, it is marked **Proposed**.
 
-## First release
+## Checks still to do
 
 - Test with NVDA.
 - Check the two outline styles with a colour-blindness simulator.
-- Publish 0.1.0 to the Visual Studio Marketplace and Open VSX.
 
 ## Versions
 
